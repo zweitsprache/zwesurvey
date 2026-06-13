@@ -3,6 +3,9 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --brand-navy: #14213d;
+  --brand-navy-hover: #1d2f56;
+  --brand-navy-soft: #e8edf7;
 }
 
 @theme inline {
@@ -22,5 +25,104 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-encode-sans), Arial, Helvetica, sans-serif;
+  /* SurveyJS reads this variable for all its text */
+  --sjs-font-family: var(--font-encode-sans), Arial, Helvetica, sans-serif;
+  --sjs-primary-backcolor: var(--brand-navy);
+  --sjs-primary-backcolor-dark: var(--brand-navy-hover);
+  --sjs-primary-backcolor-light: var(--brand-navy-soft);
+  --sjs-primary-forecolor: #ffffff;
+  --sjs-secondary-backcolor: #ffffff;
+  --sjs-secondary-backcolor-light: #f8fafc;
+  --sjs-secondary-backcolor-semi-light: #f8fafc;
+}
+
+/* Override SurveyJS's inline --sjs-font-family on its own root elements */
+.sv-root-modern,
+.sd-root-modern,
+.svc-creator,
+[class*="sv_"],
+[class*="sd-"] {
+  --sjs-font-family: var(--font-encode-sans), Arial, Helvetica, sans-serif;
+  --sjs-primary-backcolor: var(--brand-navy);
+  --sjs-primary-backcolor-dark: var(--brand-navy-hover);
+  --sjs-primary-backcolor-light: var(--brand-navy-soft);
+  --sjs-primary-forecolor: #ffffff;
+  font-family: var(--font-encode-sans), Arial, Helvetica, sans-serif !important;
+}
+
+.sv-root-modern *,
+.sd-root-modern *,
+.svc-creator * {
+  font-family: var(--font-encode-sans), Arial, Helvetica, sans-serif !important;
+}
+
+/* Remove SurveyJS's own container max-width so it fills its parent */
+.sd-container-modern,
+.sv-container-modern {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Remove SurveyJS neutral gray surfaces so pages sit directly on white */
+.sd-root-modern.sd-root-modern--full-container,
+.sv-root-modern,
+.svc-creator,
+.svc-full-container,
+.svc-tab-designer,
+.sd-body,
+.sv-body,
+.sd-page,
+.sv-page,
+.sd-page__content,
+.sv-page__content {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+.sd-root-modern__wrapper,
+.sd-container-modern,
+.sd-title.sd-container-modern__title,
+.sd-header,
+.sd-page,
+.sd-body.sd-body--static {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+.sd-btn,
+.sd-navigation__next-btn,
+.sd-navigation__prev-btn,
+.sd-navigation__complete-btn {
+  background: var(--brand-navy) !important;
+  background-color: var(--brand-navy) !important;
+  border-color: var(--brand-navy) !important;
+  color: #ffffff !important;
+}
+
+.sd-btn:hover,
+.sd-navigation__next-btn:hover,
+.sd-navigation__prev-btn:hover,
+.sd-navigation__complete-btn:hover {
+  background: var(--brand-navy-hover) !important;
+  background-color: var(--brand-navy-hover) !important;
+  border-color: var(--brand-navy-hover) !important;
+  color: #ffffff !important;
+}
+
+.sd-progress-buttons__button,
+.sd-progress-buttons__button-content,
+.sd-progress-buttons__list-element--current .sd-progress-buttons__button-content,
+.sd-progress-buttons__list-element--passed .sd-progress-buttons__button-content,
+.sd-title,
+.sv-string-viewer {
+  color: var(--brand-navy) !important;
+}
+
+.sd-progress-buttons__button-content,
+.sd-progress-buttons__button {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
 }
